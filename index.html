@@ -1,0 +1,860 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padel for Justice: Rallying for Rights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .beeper-pulse::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #c41e3a;
+            animation: pulse-ring 1.5s ease-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Top Banner -->
+    <div class="bg-[#1a3a5c] text-white text-xs sm:text-sm py-2">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p class="text-center sm:text-left">FOR FREE LEGAL ADVICE CALL OUR <span class="font-semibold">24/7</span> LEGAL HELPLINE, THE SINDH LEGAL ADVISORY CALL CENTER (SLACC): TOLL-FREE <a href="tel:0800-70806" class="font-semibold hover:underline">0800-70806</a></p>
+            <div class="flex items-center gap-3">
+                <a href="#" class="hover:opacity-80"><i data-lucide="facebook" class="w-4 h-4" stroke-width="1.5"></i></a>
+                <a href="#" class="hover:opacity-80"><i data-lucide="instagram" class="w-4 h-4" stroke-width="1.5"></i></a>
+                <a href="#" class="hover:opacity-80"><i data-lucide="youtube" class="w-4 h-4" stroke-width="1.5"></i></a>
+                <a href="#" class="hover:opacity-80"><i data-lucide="linkedin" class="w-4 h-4" stroke-width="1.5"></i></a>
+                <a href="#" class="hover:opacity-80"><i data-lucide="twitter" class="w-4 h-4" stroke-width="1.5"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="logo.png" alt="Legal Aid Society" class="h-12 sm:h-14 w-auto object-contain flex-shrink-0">
+            </div>
+            <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-700">
+                <a href="#" class="hover:text-[#c9a227]">HOME</a>
+                <a href="#" class="hover:text-[#c9a227]">WHO ARE WE</a>
+                <a href="#" class="hover:text-[#c9a227]">WHAT WE DO</a>
+                <a href="#" class="hover:text-[#c9a227]">COMMUNICATION</a>
+                <a href="#" class="hover:text-[#c9a227]">CONTACT</a>
+                <a href="#" class="hover:text-[#c9a227]">NAZ ASSIST</a>
+                <!-- Padel Button with Beeper -->
+                <a href="#register" class="relative inline-flex items-center gap-1.5 bg-[#1a3a5c] text-white px-4 py-2 rounded-full hover:bg-[#0f2540] transition group">
+                    <i data-lucide="trophy" class="w-4 h-4" stroke-width="1.5"></i>
+                    <span>PADEL</span>
+                    <!-- Red Beeper -->
+                    <span class="absolute -top-1 -right-1 flex items-center justify-center">
+                        <span class="relative flex h-5 w-5">
+                            <span class="beeper-pulse absolute inline-flex h-full w-full rounded-full bg-[#c41e3a] opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-5 w-5 bg-[#c41e3a] items-center justify-center">
+                                <span class="text-white text-xs font-bold" style="font-size: 8px;">NEW</span>
+                            </span>
+                        </span>
+                    </span>
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#" class="hidden sm:inline-block bg-[#c41e3a] text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-[#a91832] transition">DONATE</a>
+                <button class="lg:hidden text-gray-700" id="menuToggle">
+                    <i data-lucide="menu" class="w-6 h-6" stroke-width="1.5"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="lg:hidden hidden bg-white border-t px-4 py-4 space-y-3" id="mobileMenu">
+            <a href="#" class="block text-gray-700 hover:text-[#c9a227]">HOME</a>
+            <a href="#" class="block text-gray-700 hover:text-[#c9a227]">WHO ARE WE</a>
+            <a href="#" class="block text-gray-700 hover:text-[#c9a227]">WHAT WE DO</a>
+            <a href="#" class="block text-gray-700 hover:text-[#c9a227]">COMMUNICATION</a>
+            <a href="#" class="block text-gray-700 hover:text-[#c9a227]">CONTACT</a>
+            <a href="#" class="block text-gray-700 hover:text-[#c9a227]">NAZ ASSIST</a>
+            <!-- Mobile Padel Button -->
+            <a href="#register" class="relative inline-flex items-center gap-2 bg-[#1a3a5c] text-white px-4 py-2 rounded-full" onclick="closeMobileMenu()">
+                <i data-lucide="trophy" class="w-4 h-4" stroke-width="1.5"></i>
+                <span class="font-medium">PADEL</span>
+                <span class="bg-[#c41e3a] text-white text-xs px-2 py-0.5 rounded-full font-semibold" style="font-size: 10px;">UPCOMING</span>
+            </a>
+            <a href="#" class="inline-block bg-[#c41e3a] text-white text-sm font-medium px-5 py-2 rounded-full">DONATE</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-[#1a3a5c] to-[#0f2540] text-white py-16 sm:py-24 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-32 h-32 border-2 border-[#c9a227] rounded-full"></div>
+            <div class="absolute bottom-10 right-10 w-48 h-48 border-2 border-[#c9a227] rounded-full"></div>
+            <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-[#c9a227] rounded-full blur-xl"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
+                <i data-lucide="calendar" class="w-4 h-4 text-[#c9a227]" stroke-width="1.5"></i>
+                <span class="text-sm font-medium">Padel X, Karachi | 31 January</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+                <span class="text-[#c9a227]">Padel for Justice:</span><br>
+                Rallying for Rights
+            </h1>
+            <p class="text-lg sm:text-xl font-light text-white/90 mb-8">Play for Justice. Rallying for Rights.</p>
+            <a href="#register" data-thankyou-trigger class="inline-flex items-center gap-2 bg-[#c9a227] text-[#1a3a5c] font-semibold px-8 py-3 rounded-full hover:bg-[#d4ad3a] transition">
+                Register Now
+                <i data-lucide="arrow-down" class="w-4 h-4" stroke-width="1.5"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Event Description -->
+    <section class="py-12 sm:py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1a3a5c] mb-4">About the Event</h2>
+                <div class="w-16 h-1 bg-[#c9a227] mx-auto"></div>
+            </div>
+            <div class="space-y-5 text-base sm:text-lg text-gray-700 leading-relaxed">
+                <p>The Legal Aid Society (LAS) invites you to participate in <strong class="text-[#1a3a5c]">Padel for Justice: Rallying for Rights</strong>, a CSR-led padel tournament to be hosted in Karachi on 31 January. The event will bring together corporate players, purpose-driven professionals, and justice advocates for a day of competition, connection, and collective impact.</p>
+                <p>All proceeds will support LAS's <strong class="text-[#1a3a5c]">Support Our Cases Program</strong>, which directly finances legal cases for vulnerable communities across Pakistan. The program enables LAS to provide free legal representation, case management, and court support where the need is greatest.</p>
+                <div class="bg-gradient-to-r from-[#1a3a5c]/5 to-[#c9a227]/5 border-l-4 border-[#c9a227] p-6 rounded-r-lg">
+                    <p class="text-gray-800">Your support helps <strong>women, children, religious minorities, flood-affected families, and low-income communities</strong> access justice without cost barriers, ensuring that legal protection is available when it matters most.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Registration Fee Info -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="grid sm:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 text-center">
+                    <div class="w-12 h-12 bg-[#c9a227]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="users" class="w-6 h-6 text-[#c9a227]" stroke-width="1.5"></i>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-1">Registration Fee</p>
+                    <p class="text-2xl font-semibold tracking-tight text-[#1a3a5c]">PKR 15,000</p>
+                    <p class="text-xs text-gray-400 mt-1">per team</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 text-center">
+                    <div class="w-12 h-12 bg-[#c9a227]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="trophy" class="w-6 h-6 text-[#c9a227]" stroke-width="1.5"></i>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-1">Categories</p>
+                    <p class="text-lg font-semibold tracking-tight text-[#1a3a5c]">3 Categories</p>
+                    <p class="text-xs text-gray-400 mt-1">Men's, Mixed, Parent & Child</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 text-center">
+                    <div class="w-12 h-12 bg-[#c9a227]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-[#c9a227]" stroke-width="1.5"></i>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-1">Venue</p>
+                    <p class="text-lg font-semibold tracking-tight text-[#1a3a5c]">Padel X</p>
+                    <p class="text-xs text-gray-400 mt-1">Karachi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="register" class="py-12 sm:py-16 bg-white">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1a3a5c] mb-4">Register Your Team</h2>
+                <div class="w-16 h-1 bg-[#c9a227] mx-auto mb-4"></div>
+                <p class="text-base text-gray-600">Complete the form below to register for Padel for Justice</p>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="mb-10">
+                <div class="flex items-center justify-center gap-4 sm:gap-8">
+                    <div class="flex items-center gap-2" id="step1Indicator">
+                        <div class="w-8 h-8 rounded-full bg-[#c9a227] text-white flex items-center justify-center text-sm font-medium">1</div>
+                        <span class="hidden sm:inline text-sm font-medium text-[#1a3a5c]">Contact Info</span>
+                    </div>
+                    <div class="w-8 sm:w-16 h-0.5 bg-gray-200" id="progressLine1"></div>
+                    <div class="flex items-center gap-2" id="step2Indicator">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-medium">2</div>
+                        <span class="hidden sm:inline text-sm font-medium text-gray-400">Team Details</span>
+                    </div>
+                    <div class="w-8 sm:w-16 h-0.5 bg-gray-200" id="progressLine2"></div>
+                    <div class="flex items-center gap-2" id="step3Indicator">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-medium">3</div>
+                        <span class="hidden sm:inline text-sm font-medium text-gray-400">Payment</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="registrationForm" class="bg-gray-50 rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100">
+                <!-- Step 1: Contact Information -->
+                <div id="step1" class="space-y-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#1a3a5c] rounded-lg flex items-center justify-center">
+                            <i data-lucide="user" class="w-5 h-5 text-white" stroke-width="1.5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-[#1a3a5c]">Primary Contact</h3>
+                            <p class="text-sm text-gray-500">Team representative details</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name <span class="text-[#c41e3a]">*</span></label>
+                        <input type="text" id="fullName" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/20 outline-none transition text-base" placeholder="Enter your full name">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address <span class="text-[#c41e3a]">*</span></label>
+                        <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/20 outline-none transition text-base" placeholder="your@email.com">
+                        <p class="text-xs text-gray-400 mt-1">We'll send confirmation to this email</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number <span class="text-[#c41e3a]">*</span></label>
+                        <div class="flex">
+                            <span class="inline-flex items-center px-4 rounded-l-lg border border-r-0 border-gray-200 bg-gray-100 text-gray-600 text-sm">+92</span>
+                            <input type="tel" id="phone" required pattern="[0-9]{10}" class="w-full px-4 py-3 rounded-r-lg border border-gray-200 focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/20 outline-none transition text-base" placeholder="3XX XXXXXXX">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Number of Teams <span class="text-[#c41e3a]">*</span></label>
+                        <div class="flex items-center gap-4">
+                            <button type="button" onclick="changeTeamCount(-1)" class="w-12 h-12 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 flex items-center justify-center transition">
+                                <i data-lucide="minus" class="w-5 h-5 text-gray-600" stroke-width="1.5"></i>
+                            </button>
+                            <div class="flex-1 text-center">
+                                <span id="teamCount" class="text-3xl font-semibold text-[#1a3a5c]">1</span>
+                                <p class="text-xs text-gray-400">team(s)</p>
+                            </div>
+                            <button type="button" onclick="changeTeamCount(1)" class="w-12 h-12 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 flex items-center justify-center transition">
+                                <i data-lucide="plus" class="w-5 h-5 text-gray-600" stroke-width="1.5"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2 text-center">Minimum: 1, Maximum: 10 teams</p>
+                    </div>
+
+                    <div class="bg-[#1a3a5c]/5 rounded-lg p-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Estimated Total</span>
+                            <span id="estimatedTotal" class="text-xl font-semibold text-[#1a3a5c]">PKR 15,000</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="goToStep(2)" class="w-full bg-[#c9a227] text-[#1a3a5c] font-semibold py-3 rounded-lg hover:bg-[#d4ad3a] transition flex items-center justify-center gap-2">
+                        Continue to Team Details
+                        <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.5"></i>
+                    </button>
+                </div>
+
+                <!-- Step 2: Team Details -->
+                <div id="step2" class="hidden space-y-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#1a3a5c] rounded-lg flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5 text-white" stroke-width="1.5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-[#1a3a5c]">Team Details</h3>
+                            <p class="text-sm text-gray-500">Enter details for each team</p>
+                        </div>
+                    </div>
+
+                    <div id="teamsContainer" class="space-y-6">
+                        <!-- Team cards will be dynamically added here -->
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button type="button" onclick="goToStep(1)" class="flex-1 bg-white border border-gray-200 text-gray-700 font-medium py-3 rounded-lg hover:bg-gray-50 transition flex items-center justify-center gap-2">
+                            <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.5"></i>
+                            Back
+                        </button>
+                        <button type="button" onclick="goToStep(3)" class="flex-1 bg-[#c9a227] text-[#1a3a5c] font-semibold py-3 rounded-lg hover:bg-[#d4ad3a] transition flex items-center justify-center gap-2">
+                            Review & Pay
+                            <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment & Review -->
+                <div id="step3" class="hidden space-y-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-[#1a3a5c] rounded-lg flex items-center justify-center">
+                            <i data-lucide="credit-card" class="w-5 h-5 text-white" stroke-width="1.5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-[#1a3a5c]">Review & Payment</h3>
+                            <p class="text-sm text-gray-500">Confirm your registration</p>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-5">
+                        <h4 class="font-semibold text-[#1a3a5c] mb-4">Registration Summary</h4>
+                        <div id="summaryContent" class="space-y-3 text-sm">
+                            <!-- Summary will be populated dynamically -->
+                        </div>
+                        <div class="border-t border-gray-100 mt-4 pt-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-gray-700">Total Amount</span>
+                                <span id="totalAmount" class="text-2xl font-bold text-[#c9a227]">PKR 15,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Instructions -->
+                    <div class="bg-[#1a3a5c]/5 rounded-lg p-5">
+                        <h4 class="font-semibold text-[#1a3a5c] mb-4 flex items-center gap-2">
+                            <i data-lucide="building-2" class="w-5 h-5" stroke-width="1.5"></i>
+                            Bank Transfer Details
+                        </h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between py-2 border-b border-gray-200">
+                                <span class="text-gray-500">Bank</span>
+                                <span class="font-medium text-gray-800">Faysal Bank</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-gray-200">
+                                <span class="text-gray-500">Account Title</span>
+                                <span class="font-medium text-gray-800">Legal Aid Society</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-gray-200">
+                                <span class="text-gray-500">Account Number</span>
+                                <span class="font-medium text-gray-800 font-mono">3031307900213693</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-gray-200">
+                                <span class="text-gray-500">Branch Code</span>
+                                <span class="font-medium text-gray-800">3031</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-gray-200">
+                                <span class="text-gray-500">SWIFT Code</span>
+                                <span class="font-medium text-gray-800">FAYSPKKA</span>
+                            </div>
+                            <div class="flex justify-between py-2">
+                                <span class="text-gray-500">IBAN</span>
+                                <span class="font-medium text-gray-800 font-mono text-xs sm:text-sm">PK07FAYS3031307900213693</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-[#c9a227]/10 rounded-lg">
+                            <p class="text-xs text-[#1a3a5c]"><strong>Note:</strong> Please mention "Padel for Justice" in the payment description.</p>
+                        </div>
+                    </div>
+
+                    <!-- Receipt Upload / Confirmation -->
+                    <div class="space-y-4">
+                        <label class="block text-sm font-medium text-gray-700">Payment Receipt (Optional)</label>
+                        <div class="border-2 border-dashed border-gray-200 rounded-lg p-6 text-center hover:border-[#c9a227] transition cursor-pointer" onclick="document.getElementById('receiptUpload').click()">
+                            <input type="file" id="receiptUpload" accept=".pdf,.jpg,.jpeg,.png" class="hidden">
+                            <i data-lucide="upload-cloud" class="w-10 h-10 text-gray-400 mx-auto mb-3" stroke-width="1.5"></i>
+                            <p class="text-sm text-gray-600">Click to upload payment receipt</p>
+                            <p class="text-xs text-gray-400 mt-1">PDF, JPG, PNG (Max 5MB)</p>
+                        </div>
+                        <p id="fileName" class="text-sm text-[#c9a227] hidden"></p>
+
+                        <div class="flex items-start gap-3 mt-4">
+                            <div class="relative flex items-center">
+                                <input type="checkbox" id="receiptShared" class="peer sr-only">
+                                <div class="w-5 h-5 border-2 border-gray-300 rounded cursor-pointer peer-checked:bg-[#c9a227] peer-checked:border-[#c9a227] transition flex items-center justify-center" onclick="document.getElementById('receiptShared').click()">
+                                    <i data-lucide="check" class="w-3 h-3 text-white hidden peer-checked:block" stroke-width="2"></i>
+                                </div>
+                            </div>
+                            <label for="receiptShared" class="text-sm text-gray-600 cursor-pointer">I will share the payment receipt via email/WhatsApp after completing the transfer</label>
+                        </div>
+                    </div>
+
+                    <!-- Share Receipt Info -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-5">
+                        <h4 class="font-semibold text-[#1a3a5c] mb-3">Share Your Receipt</h4>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <a href="mailto:rd@las.org.pk" class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                                <div class="w-10 h-10 bg-[#c9a227]/10 rounded-full flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-5 h-5 text-[#c9a227]" stroke-width="1.5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500">Email</p>
+                                    <p class="text-sm font-medium text-[#1a3a5c]">rd@las.org.pk</p>
+                                </div>
+                            </a>
+                            <a href="https://wa.me/923322387205" target="_blank" class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i data-lucide="message-circle" class="w-5 h-5 text-green-600" stroke-width="1.5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500">WhatsApp</p>
+                                    <p class="text-sm font-medium text-[#1a3a5c]">0332 2387205</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Note -->
+                    <div class="flex items-start gap-3 p-4 bg-gray-100 rounded-lg">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-[#1a3a5c] flex-shrink-0 mt-0.5" stroke-width="1.5"></i>
+                        <p class="text-xs text-gray-600">Information will be used solely for tournament coordination. Your data is secure and will not be shared with third parties.</p>
+                    </div>
+
+                    <!-- reCAPTCHA placeholder -->
+                    <div class="flex items-center justify-center p-4 bg-gray-100 rounded-lg border border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 border-2 border-gray-300 rounded cursor-pointer flex items-center justify-center hover:border-[#c9a227]" id="captchaBox" onclick="toggleCaptcha()">
+                                <i data-lucide="check" class="w-4 h-4 text-[#c9a227] hidden" id="captchaCheck" stroke-width="2"></i>
+                            </div>
+                            <span class="text-sm text-gray-600">I'm not a robot</span>
+                            <div class="ml-4 text-xs text-gray-400">
+                                <p>reCAPTCHA</p>
+                                <p>Privacy - Terms</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button type="button" onclick="goToStep(2)" class="flex-1 bg-white border border-gray-200 text-gray-700 font-medium py-3 rounded-lg hover:bg-gray-50 transition flex items-center justify-center gap-2">
+                            <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.5"></i>
+                            Back
+                        </button>
+                        <button type="submit" class="flex-1 bg-[#c41e3a] text-white font-semibold py-3 rounded-lg hover:bg-[#a91832] transition flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4" stroke-width="1.5"></i>
+                            Complete Registration
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Confirmation Message (Hidden by default) -->
+            <div id="confirmationMessage" class="hidden bg-white rounded-2xl p-8 shadow-lg border border-gray-100 text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="check-circle" class="w-8 h-8 text-green-600" stroke-width="1.5"></i>
+                </div>
+                <h3 class="text-2xl font-semibold tracking-tight text-[#1a3a5c] mb-4">Registration Successful!</h3>
+                <p class="text-base text-gray-600 mb-6">Thank you for registering for <strong>Padel for Justice</strong>. We have sent a confirmation email with all the details.</p>
+                
+                <div class="bg-[#c9a227]/10 rounded-lg p-5 mb-6 text-left">
+                    <p class="text-sm font-semibold text-[#1a3a5c] mb-2">Registration ID</p>
+                    <p id="registrationId" class="text-lg font-mono text-[#c9a227]">PFJ-2025-XXXXX</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-5 text-left">
+                    <h4 class="font-semibold text-[#1a3a5c] mb-3">Next Steps</h4>
+                    <ol class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 bg-[#1a3a5c] text-white rounded-full flex items-center justify-center text-xs flex-shrink-0">1</span>
+                            <span>Complete your payment via bank transfer to the Legal Aid Society Faysal Bank account</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 bg-[#1a3a5c] text-white rounded-full flex items-center justify-center text-xs flex-shrink-0">2</span>
+                            <span>Share your payment receipt at <strong>rd@las.org.pk</strong> or via WhatsApp at <strong>0332 2387205</strong></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 bg-[#1a3a5c] text-white rounded-full flex items-center justify-center text-xs flex-shrink-0">3</span>
+                            <span>Once confirmed, we'll share event details and tournament schedule</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="#" class="inline-flex items-center justify-center gap-2 bg-[#1a3a5c] text-white font-medium px-6 py-3 rounded-lg hover:bg-[#0f2540] transition">
+                        <i data-lucide="download" class="w-4 h-4" stroke-width="1.5"></i>
+                        Download Summary
+                    </a>
+                    <a href="/" class="inline-flex items-center justify-center gap-2 border border-gray-200 text-gray-700 font-medium px-6 py-3 rounded-lg hover:bg-gray-50 transition">
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+
+            <!-- Thank You Modal -->
+            <div id="thankYouModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+                <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 p-6 relative border border-gray-200">
+                    <button aria-label="Close" onclick="closeThankYouModal()" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                    <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="party-popper" class="w-7 h-7 text-green-600" stroke-width="1.5"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-center text-[#1a3a5c] mb-2">Thank You!</h4>
+                    <p class="text-center text-gray-600 text-sm mb-4">We’ve received your registration. Check your email for confirmation and next steps.</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button onclick="closeThankYouModal()" class="flex-1 bg-[#1a3a5c] text-white font-medium py-2.5 rounded-lg hover:bg-[#0f2540] transition">Got it</button>
+                        <a href="mailto:rd@las.org.pk" class="flex-1 border border-gray-200 text-gray-700 font-medium py-2.5 rounded-lg hover:bg-gray-50 transition text-center">Email Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a3a5c] text-white py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="mb-4">
+                        <span class="text-2xl font-bold tracking-tight border-b-4 border-[#c9a227]">LAS</span>
+                        <p class="text-xs text-white/70 mt-1">LEGAL AID SOCIETY</p>
+                    </div>
+                    <p class="text-sm text-white/70">Providing free legal aid to vulnerable communities across Pakistan since 1994.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li><a href="#" class="hover:text-[#c9a227] transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-[#c9a227] transition">What We Do</a></li>
+                        <li><a href="#" class="hover:text-[#c9a227] transition">Get Involved</a></li>
+                        <li><a href="#" class="hover:text-[#c9a227] transition">Donate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4" stroke-width="1.5"></i>
+                            0800-70806
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4" stroke-width="1.5"></i>
+                            rd@las.org.pk
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4" stroke-width="1.5"></i>
+                            www.las.org.pk
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#c9a227] transition">
+                            <i data-lucide="facebook" class="w-5 h-5" stroke-width="1.5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#c9a227] transition">
+                            <i data-lucide="instagram" class="w-5 h-5" stroke-width="1.5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#c9a227] transition">
+                            <i data-lucide="linkedin" class="w-5 h-5" stroke-width="1.5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#c9a227] transition">
+                            <i data-lucide="twitter" class="w-5 h-5" stroke-width="1.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-8 text-center text-sm text-white/50">
+                <p>&copy; 2025 Legal Aid Society. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Close mobile menu function
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // State
+        let currentStep = 1;
+        let teamCount = 1;
+        const feePerTeam = 15000;
+
+        // Team count functions
+        function changeTeamCount(delta) {
+            const newCount = teamCount + delta;
+            if (newCount >= 1 && newCount <= 10) {
+                teamCount = newCount;
+                document.getElementById('teamCount').textContent = teamCount;
+                updateEstimatedTotal();
+            }
+        }
+
+        function updateEstimatedTotal() {
+            const total = teamCount * feePerTeam;
+            document.getElementById('estimatedTotal').textContent = `PKR ${total.toLocaleString()}`;
+        }
+
+        // Step navigation
+        function goToStep(step) {
+            // Validate current step before proceeding
+            if (step > currentStep) {
+                if (!validateStep(currentStep)) return;
+            }
+
+            // Hide all steps
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.add('hidden');
+
+            // Show target step
+            document.getElementById(`step${step}`).classList.remove('hidden');
+
+            // Update indicators
+            updateStepIndicators(step);
+
+            // Generate team fields if going to step 2
+            if (step === 2) {
+                generateTeamFields();
+            }
+
+            // Generate summary if going to step 3
+            if (step === 3) {
+                generateSummary();
+            }
+
+            currentStep = step;
+
+            // Reinitialize icons
+            lucide.createIcons();
+        }
+
+        function validateStep(step) {
+            if (step === 1) {
+                const fullName = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+
+                if (!fullName || !email || !phone) {
+                    alert('Please fill in all required fields');
+                    return false;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('Please enter a valid email address');
+                    return false;
+                }
+
+                return true;
+            }
+
+            if (step === 2) {
+                for (let i = 1; i <= teamCount; i++) {
+                    const category = document.getElementById(`category_${i}`).value;
+                    const player1 = document.getElementById(`player1_${i}`).value.trim();
+                    const player2 = document.getElementById(`player2_${i}`).value.trim();
+
+                    if (!category || !player1 || !player2) {
+                        alert(`Please fill in all required fields for Team ${i}`);
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            return true;
+        }
+
+        function updateStepIndicators(activeStep) {
+            const steps = [1, 2, 3];
+            const colors = {
+                active: { bg: 'bg-[#c9a227]', text: 'text-white', label: 'text-[#1a3a5c]' },
+                completed: { bg: 'bg-[#c9a227]', text: 'text-white', label: 'text-[#1a3a5c]' },
+                inactive: { bg: 'bg-gray-200', text: 'text-gray-500', label: 'text-gray-400' }
+            };
+
+            steps.forEach(step => {
+                const indicator = document.getElementById(`step${step}Indicator`);
+                const circle = indicator.querySelector('div');
+                const label = indicator.querySelector('span');
+
+                circle.className = `w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium`;
+                
+                if (step < activeStep) {
+                    circle.classList.add(colors.completed.bg, colors.completed.text);
+                    if (label) label.className = `hidden sm:inline text-sm font-medium ${colors.completed.label}`;
+                } else if (step === activeStep) {
+                    circle.classList.add(colors.active.bg, colors.active.text);
+                    if (label) label.className = `hidden sm:inline text-sm font-medium ${colors.active.label}`;
+                } else {
+                    circle.classList.add(colors.inactive.bg, colors.inactive.text);
+                    if (label) label.className = `hidden sm:inline text-sm font-medium ${colors.inactive.label}`;
+                }
+            });
+
+            // Update progress lines
+            document.getElementById('progressLine1').className = `w-8 sm:w-16 h-0.5 ${activeStep > 1 ? 'bg-[#c9a227]' : 'bg-gray-200'}`;
+            document.getElementById('progressLine2').className = `w-8 sm:w-16 h-0.5 ${activeStep > 2 ? 'bg-[#c9a227]' : 'bg-gray-200'}`;
+        }
+
+        function generateTeamFields() {
+            const container = document.getElementById('teamsContainer');
+            container.innerHTML = '';
+
+            for (let i = 1; i <= teamCount; i++) {
+                const teamCard = `
+                    <div class="bg-white rounded-xl p-5 border border-gray-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-8 h-8 bg-[#c9a227] rounded-full flex items-center justify-center text-white text-sm font-semibold">${i}</div>
+                            <h4 class="font-semibold text-[#1a3a5c]">Team ${i}</h4>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Team Name (Optional)</label>
+                                <input type="text" id="teamName_${i}" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/20 outline-none transition text-base" placeholder="Enter team name">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Category <span class="text-[#c41e3a]">*</span></label>
+                                <div class="relative">
+                                    <select id="category_${i}" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/20 outline-none transition text-base appearance-none bg-white cursor-pointer">
+                                        <option value="">Select category</option>
+                                        <option value="mens_doubles">Men's Doubles</option>
+                                        <option value="mixed_doubles">Mixed Doubles</option>
+                                        <option value="parent_child">Parent & Child</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Player 1 Name <span class="text-[#c41e3a]">*</span></label>
+                                    <input type="text" id="player1_${i}" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/20 outline-none transition text-base" placeholder="Enter name">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Player 2 Name <span class="text-[#c41e3a]">*</span></label>
+                                    <input type="text" id="player2_${i}" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/20 outline-none transition text-base" placeholder="Enter name">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += teamCard;
+            }
+        }
+
+        function generateSummary() {
+            const summaryContent = document.getElementById('summaryContent');
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            let teamsHtml = '';
+            for (let i = 1; i <= teamCount; i++) {
+                const teamName = document.getElementById(`teamName_${i}`).value || `Team ${i}`;
+                const category = document.getElementById(`category_${i}`);
+                const categoryText = category.options[category.selectedIndex].text;
+                const player1 = document.getElementById(`player1_${i}`).value;
+                const player2 = document.getElementById(`player2_${i}`).value;
+
+                teamsHtml += `
+                    <div class="bg-gray-50 rounded-lg p-3">
+                        <p class="font-medium text-[#1a3a5c] mb-1">${teamName}</p>
+                        <p class="text-gray-500">Category: ${categoryText}</p>
+                        <p class="text-gray-500">Players: ${player1} & ${player2}</p>
+                    </div>
+                `;
+            }
+
+            summaryContent.innerHTML = `
+                <div class="grid grid-cols-2 gap-2 pb-3 border-b border-gray-100">
+                    <span class="text-gray-500">Name</span>
+                    <span class="font-medium text-gray-800">${fullName}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 border-b border-gray-100">
+                    <span class="text-gray-500">Email</span>
+                    <span class="font-medium text-gray-800">${email}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 border-b border-gray-100">
+                    <span class="text-gray-500">Phone</span>
+                    <span class="font-medium text-gray-800">+92 ${phone}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pb-3 border-b border-gray-100">
+                    <span class="text-gray-500">Teams</span>
+                    <span class="font-medium text-gray-800">${teamCount}</span>
+                </div>
+                <div class="pt-2 space-y-2">
+                    <p class="text-gray-500 text-sm">Team Details:</p>
+                    ${teamsHtml}
+                </div>
+            `;
+
+            const total = teamCount * feePerTeam;
+            document.getElementById('totalAmount').textContent = `PKR ${total.toLocaleString()}`;
+        }
+
+        // Captcha toggle
+        let captchaVerified = false;
+        function toggleCaptcha() {
+            captchaVerified = !captchaVerified;
+            const check = document.getElementById('captchaCheck');
+            if (captchaVerified) {
+                check.classList.remove('hidden');
+            } else {
+                check.classList.add('hidden');
+            }
+        }
+
+        // File upload
+        document.getElementById('receiptUpload').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            if (fileName) {
+                const fileNameEl = document.getElementById('fileName');
+                fileNameEl.textContent = `Selected: ${fileName}`;
+                fileNameEl.classList.remove('hidden');
+            }
+        });
+
+        // Allow manual thank-you trigger (e.g., Register Now button)
+        document.querySelectorAll('[data-thankyou-trigger]').forEach(el => {
+            el.addEventListener('click', () => showThankYouModal());
+        });
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!captchaVerified) {
+                alert('Please complete the captcha verification');
+                return;
+            }
+
+            // Generate registration ID
+            const regId = 'PFJ-2025-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+            document.getElementById('registrationId').textContent = regId;
+
+            // Hide form and show confirmation
+            document.getElementById('registrationForm').classList.add('hidden');
+            document.getElementById('confirmationMessage').classList.remove('hidden');
+            showThankYouModal();
+
+            // Scroll to confirmation
+            document.getElementById('confirmationMessage').scrollIntoView({ behavior: 'smooth' });
+
+            // Reinitialize icons
+            lucide.createIcons();
+        });
+
+        function showThankYouModal() {
+            const modal = document.getElementById('thankYouModal');
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeThankYouModal() {
+            const modal = document.getElementById('thankYouModal');
+            modal.classList.add('hidden');
+        }
+
+        // Initialize
+        generateTeamFields();
+    </script>
+</body>
+</html>
